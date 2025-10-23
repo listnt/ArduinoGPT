@@ -2,7 +2,7 @@
 
 A real-time speech recognition system that interfaces with Arduino to capture audio, transcribe it using OpenAI's API, and display responses on a 16x2 LCD screen.
 
-## 🎯 Overview
+## Overview
 
 This project creates a voice-controlled system where:
 1. **Arduino** captures audio from a microphone and sends it to Python
@@ -10,7 +10,7 @@ This project creates a voice-controlled system where:
 3. **AI** formats the response for a 16x2 LCD display
 4. **Arduino** displays the formatted response on the LCD
 
-## 🔧 Hardware Requirements
+## Hardware Requirements
 
 ### Arduino Components
 - Arduino Uno/Nano/ESP32
@@ -33,7 +33,7 @@ This project creates a voice-controlled system where:
 - **5V**: Power supply
 - **GND**: Ground
 
-## 📋 Software Requirements
+## Software Requirements
 
 ### Python Dependencies
 ```bash
@@ -44,7 +44,7 @@ pip install pyserial openai
 - `LiquidCrystal_I2C` (for LCD display)
 - `Wire` (for I2C communication)
 
-## ⚙️ Configuration
+## Configuration
 
 ### Python Configuration
 Edit the configuration section in `main.py`:
@@ -66,7 +66,7 @@ The Arduino sketch (`speech_recognition.ino`) is pre-configured for:
 - **Audio Pin**: A0 (analog)
 - **Button Pin**: 2 (digital)
 
-## 🚀 Usage
+## Usage
 
 ### 1. Setup Arduino
 1. Upload `speech_recognition.ino` to your Arduino
@@ -100,7 +100,7 @@ The Arduino sketch (`speech_recognition.ino`) is pre-configured for:
 Note: If you use gpt-5, response may take a while, be patient
 ```
 
-## 🔄 How It Works
+## How It Works
 
 ### Communication Protocol
 ```
@@ -121,7 +121,7 @@ Python → Arduino:
 5. **Formatting**: AI formats response for 16x2 LCD (≤32 characters)
 6. **Display**: Arduino receives and displays the formatted text
 
-## 📁 File Structure
+## File Structure
 
 ```
 sketch_oct22a/
@@ -131,7 +131,7 @@ sketch_oct22a/
 └── recording_*.wav           # Generated audio files
 ```
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -158,7 +158,7 @@ Serial open error: [Errno 2] No such file or directory: '/dev/ttyUSB0'
 - Verify SDA/SCL connections
 - Test with I2C scanner sketch
 
-## 🔧 Customization
+## Customization
 
 ### Change Audio Quality
 Modify the audio processing in `record_once()`:
@@ -183,13 +183,13 @@ TRANSCRIBE_MODEL = "whisper-1"  # Alternative transcription model
 CHAT_MODEL = "gpt-4"            # Alternative chat model
 ```
 
-## 📊 Performance Notes
+## Performance Notes
 
 - **Audio Quality**: KY-037 provides basic sound detection, not high-fidelity audio
 - **Response Time**: ~2-5 seconds depending on audio length and API response
 - **Baud Rate**: 250000 provides good balance of speed and reliability
 
-## 🔒 Security
+## Security
 
 - **API Key**: Never commit your OpenAI API key to version control
 - **Environment**: Consider using environment variables for production:
@@ -197,7 +197,7 @@ CHAT_MODEL = "gpt-4"            # Alternative chat model
   export OPENAI_API_KEY="your-key-here"
   ```
 
-## 📝 License
+## License
 
 **DISCLAIMER**: This project is provided "as is" without any warranty. The author is not responsible for any damage, loss, or trouble that may occur from using this software or hardware setup. Use at your own risk.
 
